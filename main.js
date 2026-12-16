@@ -2,27 +2,17 @@
 
 let GS = null; 
 
-// --- DATOS DE CANCIONES ---
+// --- DATOS DE CANCIONES (VERSIÓN DE PRUEBA) ---
 const SONG_LIST = [
     { id: 'demo1', title: 'Demo Track 1', src: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3', bpm: 120, members: 5 },
-    { id: 'bed_of_thorns', title: 'Bed of Thorns', src: 'assets/bed-of-thorns.mp3', bpm: 135, members: 7 },
-    { id: 'sweet_venom_(seeb)', title: 'Sweet Venom (SeeB Remix)', src: 'assets/sweet-venom-(seeb-remix).mp3', bpm: 120, members: 2 },
-    { id: 'new_kidz', title: 'New Kidz On The Block', src: 'assets/new-kidz-on-the-block.mp3', bpm: 110, members: 7 },
-    { id: 'exotic', title: 'Exotic', src: 'assets/exotic.mp3', bpm: 140, members: 5 },
     { id: 'curious', title: 'Curious', src: 'assets/curious.mp3', bpm: 129, members: 5 },
-    { id: 'sos', title: 'SOS (Prod. By Marshmello)', src: 'assets/sos.mp3', bpm: 152, members: 13 },
-    { id: 'scream', title: 'Scream', src: 'assets/scream.mp3', bpm: 154, members: 8 },
-    { id: 'top', title: 'TOP (Tower Of God OP)', src: 'assets/top.mp3', bpm: 196, members: 8 },
-    { id: 'one_day', title: 'But Sometimes — BOYNEXTDOOR', src: 'assets/but-sometimes.mp3', bpm: 105, members: 6},
-    { id: 'boom_boom_boom', title: 'Boom Boom Boom — BOYNEXTDOOR', src: 'assets/boom-boom-boom.mp3', bpm: 128, forceLanes: 6, members: 6},
     { id: 'ride_or_die', title: 'Ride Or Die', src: 'assets/ride-or-die.mp3', bpm: 184, forceLanes: 6, members: 1},
     { id: 'hey_hey', title: 'Hey, Hey!', src: 'assets/hey!-hey!.mp3', bpm: 160, forceLanes: 6, members: 6 }
 ];
 
-// ⭐ ROTACIÓN SEMANAL EXTREME ⭐
+// ⭐ ROTACIÓN SEMANAL EXTREME (Dejamos solo Hey, Hey! por ahora) ⭐
 const EXTREME_ROTATION = [
     { songId: 'hey_hey', title: 'Hey, Hey!', artist: 'TWS', chartSuffix: '_extreme' },
-    // Añade futuras canciones aquí
 ];
 
 function getCurrentExtremeSong() {
