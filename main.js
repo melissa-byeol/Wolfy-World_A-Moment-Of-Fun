@@ -132,18 +132,22 @@ function renderCollection() {
         const canUpgrade = record.level >= config.maxLvl && !!config.nextRank;
 
         const cardDiv = document.createElement('div');
-        cardDiv.className = `card-tile rarity-${record.rank} ${isEquipped ? 'equipped-border' : ''}`;
-        cardDiv.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-                <strong class="card-title">${catalogEntry.displayName}</strong>
-                <span class="badge rank-badge-${record.rank}">${record.rank} L.${record.level}</span>
-            </div>
-            <div class="small">Pow: ${power} | Dupes: ${record.count - 1}</div>
-            <div class="card-actions-row">
-                <button data-action="equip" data-id="${id}" class="${isEquipped?'secondary':'primary-btn'} btn-xs">${isEquipped ? "❌ Quitar" : "✅ Equipar"}</button>
-                <button data-action="feed" data-id="${id}" class="secondary btn-xs feed-btn" title="Alimentar">🍽️</button>
-                ${canUpgrade ? `<button data-action="upgrade" data-id="${id}" class="chromo-btn btn-xs upgrade-btn" title="Subir Rango">⬆️</button>` : ''}
-            </div>`;
+        // En main.js -> renderCollection()
+cardDiv.className = `card-tile-horizontal ${isEquipped ? 'equipped-border' : ''}`;
+cardDiv.innerHTML = `
+    <div class="card-icon-box">${catalogEntry.visualIcon || '🐺'}</div>
+    <div class="card-info-flex">
+        <div class="card-title-row">
+            <span class="card-name">${catalogEntry.displayName}</span>
+            <span class="badge rank-badge-${record.rank}">${record.rank}</span>
+        </div>
+        <div class="card-stats-mini">Pow: ${power} | Dupes: ${record.count - 1}</div>
+    </div>
+    <div class="card-actions-mini">
+        <button data-action="equip" data-id="${id}" class="${isEquipped?'secondary':'primary-btn'}">
+            ${isEquipped ? "❌" : "✅"}
+        </button>
+    </div>`;
         grid.appendChild(cardDiv);
     });
 
