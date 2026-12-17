@@ -1,4 +1,4 @@
-// rhythm-game.js - Motor Rítmico v11 (Soporte Grab The Mic + 4/6/9 Carriles)
+// rhythm-game.js - Motor Rítmico v12 (Countdown + Grab The Mic + 4/6/9 Carriles)
 
 const RhythmEngine = (function(){
   const canvas = document.getElementById('rhythm-canvas');
@@ -319,6 +319,11 @@ const RhythmEngine = (function(){
   }
 
   // --- Start/Stop/Loop ---
+  
+  // ⭐ VARIABLES PARA EL COUNTDOWN ⭐
+  let countdownActive = false;
+  let countdownValue = 3;
+
   function start(songData, difficulty) {
     if (running) return;
     const wanted = normalizeDifficulty(difficulty);
@@ -327,55 +332,110 @@ const RhythmEngine = (function(){
     loadKeyConfig(); 
     
     score = 0; combo = 0; maxCombo = 0; hits = 0; misses = 0;
-    running = true;
-    startTime = performance.now();
-    currentSongId = songData && songData.id ? songData.id : "";
+    
+    // Iniciar Countdown
+    countdownActive = true;
+    countdownValue = 3;
+    
+    // Dibujar el primer frame del countdown inmediatamente
+    drawCountdown(3);
 
-    let stats = { power: 1, shields: 0, startCombo: 0, multiplier: 1 };
-    if (window.GS && typeof window.GS.getRhythmStats === 'function') {
-      try { stats = window.GS.getRhythmStats(currentSongId); } catch(e){ console.warn(e); }
-    }
-    totalPower = stats.power || 1;
-    shields = stats.shields || 0;
-    combo = stats.startCombo || 0;
-    maxCombo = combo;
-    multiplier = stats.multiplier || 1;
+    // Esperar 3 segundos antes de iniciar la lógica real
+    setTimeout(() => {
+        countdownActive = false;
+        running = true;
+        startTime = performance.now();
+        
+        currentSongId = songData && songData.id ? songData.id : "";
 
-    if (audioEl) {
-      try {
-        audioEl.currentTime = 0;
-        const playPromise = audioEl.play();
-        if (playPromise && typeof playPromise.then === 'function') {
-          playPromise.then(()=> {
-            startTime = performance.now() - (audioEl.currentTime || 0) * 1000;
-            requestAnimationFrame(loop);
-          }).catch(()=> {
-            startTime = performance.now();
-            requestAnimationFrame(loop);
-          });
-          return;
-        } else {
-          startTime = performance.now() - (audioEl.currentTime || 0) * 1000;
+        let stats = { power: 1, shields: 0, startCombo: 0, multiplier: 1 };
+        if (window.GS && typeof window.GS.getRhythmStats === 'function') {
+          try { stats = window.GS.getRhythmStats(currentSongId); } catch(e){ console.warn(e); }
         }
-      } catch(e){}
-    }
-    requestAnimationFrame(loop);
+        totalPower = stats.power || 1;
+        shields = stats.shields || 0;
+        combo = stats.startCombo || 0;
+        maxCombo = combo;
+        multiplier = stats.multiplier || 1;
+
+        if (audioEl) {
+          try {
+            audioEl.currentTime = 0;
+            const playPromise = audioEl.play();
+            if (playPromise && typeof playPromise.then === 'function') {
+              playPromise.then(()=> {
+                startTime = performance.now() - (audioEl.currentTime || 0) * 1000;
+                requestAnimationFrame(loop);
+              }).catch(()=> {
+                startTime = performance.now();
+                requestAnimationFrame(loop);
+              });
+              return;
+            } else {
+              startTime = performance.now() - (audioEl.currentTime || 0) * 1000;
+            }
+          } catch(e){}
+        }
+        requestAnimationFrame(loop);
+    }, 3000);
   }
 
   function stop() {
     running = false;
+    countdownActive = false;
     if (audioEl) { try { audioEl.pause(); } catch(e){} }
     finishGame();
   }
 
   function loop(now) {
-    if (!running) return;
+    if (!running && !countdownActive) return;
+
+    if (countdownActive) {
+        // Si estamos en countdown, solo dibujamos el número y esperamos
+        requestAnimationFrame(loop);
+        return;
+    }
+
     const elapsed = (now - startTime) / 1000;
     update(elapsed);
     draw(elapsed);
     const lastNoteTime = notes.length > 0 ? (notes[notes.length-1].endTime || notes[notes.length-1].time) : 0;
     if (elapsed > lastNoteTime + 2.5) stop();
     else requestAnimationFrame(loop);
+  }
+
+  // ⭐ FUNCIÓN DE DIBUJO DEL COUNTDOWN ⭐
+  function drawCountdown(value) {
+    ctx.clearRect(0, 0, W, H);
+    
+    // Fondo oscuro semi-transparente
+    ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
+    ctx.fillRect(0, 0, W, H);
+
+    // Texto grande del número
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    
+    // Efecto de pulso/sombra
+    ctx.shadowBlur = 20;
+    ctx.shadowColor = "#f1c40f";
+    ctx.fillStyle = "#fff";
+    ctx.font = `bold ${Math.round(W * 0.25)}px Nunito`;
+    
+    let text = value > 0 ? value : "¡GO!";
+    if (value === 0) {
+        ctx.fillStyle = "#69f0ae"; // Verde éxito
+        ctx.shadowColor = "#69f0ae";
+    }
+
+    ctx.fillText(text, W / 2, H / 2);
+    ctx.restore();
+
+    // Instrucción pequeña abajo
+    ctx.font = `${Math.max(14, Math.round(16 * (W / LOGICAL_W)))}px Nunito`;
+    ctx.fillStyle = "#aaa";
+    ctx.fillText("Prepárate...", W / 2, H / 2 + (W * 0.15));
   }
 
   // --- Update Logic ---
