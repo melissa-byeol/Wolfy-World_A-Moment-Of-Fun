@@ -12,9 +12,9 @@
     <div id="account-area"></div>
   </header>
 
-  <main id="app">
+ <main id="app">
     
-    <!-- COLUMNA IZQUIERDA: EL ESTANTE -->
+    <!-- COLUMNA IZQUIERDA: EL ESTANTE DE CARTAS -->
     <aside class="card-panel left-shelf">
         <h2>🎒 Mi Mochila</h2>
         
@@ -29,7 +29,7 @@
 
         <!-- Lista Horizontal de Cartas -->
         <div id="collection" class="collection-shelf">
-            <!-- Las cartas se inyectan aquí vía JS con clase 'card-tile-horizontal' -->
+            <!-- Las cartas se inyectan aquí vía JS -->
         </div>
         
         <div class="stats-summary" style="font-size:0.8rem; color:#aaa; margin-top:auto;">
@@ -37,7 +37,7 @@
         </div>
     </aside>
 
-    <!-- COLUMNA CENTRAL: EL ESCENARIO -->
+    <!-- COLUMNA CENTRAL: EL ESCENARIO DE RITMO -->
     <section class="center-stage">
         
         <!-- Barra Superior de Selección -->
@@ -57,10 +57,12 @@
             </div>
         </div>
 
-        <!-- PANTALLA DE JUEGO GIGANTE -->
+        <!-- PANTALLA DE JUEGO GIGANTE (Aquí vive el canvas y el countdown) -->
         <div class="game-screen-container">
             <canvas id="rhythm-canvas"></canvas>
-            <!-- Overlay de resultados o countdown va aquí dentro si es necesario -->
+            
+            <!-- Overlay de Resultados (oculto por defecto) -->
+            <div id="moon-results" class="results-box hidden" style="position:absolute; bottom:20px; left:50%; transform:translateX(-50%); width:90%; max-width:400px; z-index:50;"></div>
         </div>
 
         <!-- Dock de Controles Inferior -->
@@ -98,7 +100,7 @@
     </aside>
 
 </main>
-
+  
   <!-- MODAL FEED -->
   <div id="feed-modal" class="modal-overlay hidden">
     <div class="modal-content">
