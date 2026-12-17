@@ -19,9 +19,9 @@ const RhythmEngine = (function(){
   let NOTE_SPEED = TRAVEL / Math.max(0.001, LEAD_TIME);
 
   // Ventanas de juicio BASE
-  const BASE_PERFECT_WIN = 0.20;
-  const BASE_GOOD_WIN    = 0.450;
-  const BASE_MISS_WIN    = 0.625;
+  const BASE_PERFECT_WIN = 0.50;
+  const BASE_GOOD_WIN    = 0.70;
+  const BASE_MISS_WIN    = 1.00;
   const DEFAULT_LEAD_TIME = 1.8;
 
   const DIFFICULTY_KEYS = ['easy', 'normal', 'hard', 'expert', 'extreme'];
