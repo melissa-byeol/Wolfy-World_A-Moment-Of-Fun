@@ -404,12 +404,11 @@ const RhythmEngine = (function(){
     else requestAnimationFrame(loop);
   }
 
-  // ⭐ FUNCIÓN DE DIBUJO DEL COUNTDOWN ⭐
-  function drawCountdown(value) {
+function drawCountdown(value) {
     ctx.clearRect(0, 0, W, H);
     
-    // Fondo oscuro semi-transparente
-    ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
+    // Fondo oscuro SEMI-TRANSPARENTE para ver las notas de fondo
+    ctx.fillStyle = "rgba(0, 0, 0, 0.85)"; 
     ctx.fillRect(0, 0, W, H);
 
     // Texto grande del número
