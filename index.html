@@ -13,116 +13,91 @@
   </header>
 
   <main id="app">
-    <!-- COLUMNA IZQUIERDA -->
-    <section id="left-col">
-      <div class="card-panel">
-        <h2>Cuenta</h2>
-        <div id="account-ui"></div>
-      </div>
-      <div class="card-panel">
-        <h2>Monedas</h2>
-        <div class="balances">
-          <div>Beat Tokens: <span id="tokens">0</span></div>
-          <div>Rhythm Shards: <span id="shards">0</span></div>
-        </div>
-      </div>
-      <div class="card-panel">
-        <h2>Abrir Paquetes</h2>
-        <div class="pack-controls">
-          <select id="pack-type">
-            <option value="standard">Estándar (10 BT)</option>
-            <option value="premium">Premium (50 💎)</option>
-          </select>
-          <button id="open-pack">Abrir paquete</button>
-          <div id="last-draw" class="small"></div>
-        </div>
-      </div>
-      <div class="card-panel">
-        <h2>Gestión de Cartas</h2>
-        <p class="small">Equipadas: <b id="equip-count">0</b>/<b id="equip-limit">5</b> | Potencia Total: <b id="total-power-display">0</b></p>
-        <div id="collection" class="collection-grid"></div>
-      </div>
-    </section>
-
-    <!-- COLUMNA CENTRAL -->
-    <section id="center-col">
-      <div class="card-panel">
-        <h2>Selector de Canciones</h2>
-        <select id="song-select"></select>
-        <label for="difficulty">Dificultad</label>
-        <select id="difficulty">
-          <option value="easy">Fácil</option>
-          <option value="normal" selected>Normal</option>
-          <option value="hard">Difícil</option>
-          <option value="expert">Experto</option>
-        </select>
-        <div class="audio-controls">
-          <audio id="song-audio" controls preload="auto"></audio>
-        </div>
-      </div>
-
-      <div class="card-panel game-area">
-        <h2>Rhythm Stage</h2>
-        <div id="rhythm-root">
-            <canvas id="rhythm-canvas" width="800" height="450"></canvas>
-        </div>
+    
+    <!-- COLUMNA IZQUIERDA: EL ESTANTE -->
+    <aside class="card-panel left-shelf">
+        <h2>🎒 Mi Mochila</h2>
         
-        <div class="rg-controls">
-            <button id="wolfy-helper-btn" class="secondary"> Wolfy Helper</button>
-            <button id="rg-start">▶️ Iniciar</button>
-            <button id="rg-stop" disabled> Detener</button>
-        </div>
-
-          <!-- ⭐ BANNER EVENTO EXTREME SEMANAL ⭐ -->
-  <div id="extreme-event-banner" class="hidden">
-      <h3 style="margin:0 0 5px 0; color:white; font-size:1.2rem;">🔥 [EVENTO SEMANAL] 🔥</h3>
-      <p id="extreme-event-title" style="margin:0 0 8px 0; font-weight:bold; font-size:1.1rem; color:#fff;"></p>
-      <button id="btn-play-extreme">¡JUGAR MODO CAOS!</button>
-      <small id="extreme-event-desc" style="display:block; margin-top:8px; color:rgba(255,255,255,0.8); font-size:0.85rem;"></small>
-  </div>
-        
-        <div class="stats-row">
-            <div>Score: <span id="rg-score">0</span></div>
-            <div>Combo: <span id="rg-combo">0</span></div>
-            <div>Acc: <span id="rg-acc">0%</span></div>
-            <div>Power: <span id="rg-power">x1</span></div>
-        </div>
-        
-        <p class="hint" id="key-hint-text">Teclas: D / F / J / K</p>
-      </div>
-      
-      <div id="moon-results" class="results-box hidden"></div>
-    </section>
-
-    <!-- COLUMNA DERECHA -->
-    <aside id="right-col">
-      <!-- ⭐ PANEL DE CONFIGURACIÓN INTEGRADO AQUÍ ⭐ -->
-      <div class="card-panel">
-        <h2>⚙️ Configuración</h2>
-        <div style="display:flex; flex-direction:column; gap:10px;">
-            <label for="cfg-lanes" style="font-weight:bold; font-size:0.9rem;">Modo de Juego:</label>
-            <select id="cfg-lanes">
-                <option value="4">Clásico (4 Carriles)</option>
-                <option value="6">Experto (6 Carriles)</option>
-                <option value="9">Chaos (9 Carriles)</option>
-                <option value="foody">🍕 Foody Chaos</option>
+        <!-- Selector de Pack Rápido -->
+        <div style="display:flex; gap:5px;">
+            <select id="pack-type" style="flex-grow:1; padding:8px; border-radius:8px; background:#151520; color:white; border:none;">
+                <option value="standard">Estándar (10 BT)</option>
+                <option value="premium">Premium (50 💎)</option>
             </select>
-            <button id="btn-foody-chaos" class="primary-btn" style="margin-top:4px;">🍕 Abrir Foody Chaos</button>
-            <p class="small text-muted" id="cfg-desc">Usa D-F-J-K para jugar.</p>
+            <button id="open-pack" class="btn-xs">Abrir</button>
         </div>
-      </div>
 
-      <div class="card-panel">
-        <h2>Crear / Eliminar Cuenta</h2>
-        <div id="create-ui"></div>
-      </div>
-
-      <div class="card-panel">
-        <h2>Pack Log</h2>
-        <div id="pack-log" class="pack-log"></div>
-      </div>
+        <!-- Lista Horizontal de Cartas -->
+        <div id="collection" class="collection-shelf">
+            <!-- Las cartas se inyectan aquí vía JS con clase 'card-tile-horizontal' -->
+        </div>
+        
+        <div class="stats-summary" style="font-size:0.8rem; color:#aaa; margin-top:auto;">
+            Equipadas: <span id="equip-count">0</span>/5 | Potencia: <span id="total-power-display">0</span>
+        </div>
     </aside>
-  </main>
+
+    <!-- COLUMNA CENTRAL: EL ESCENARIO -->
+    <section class="center-stage">
+        
+        <!-- Barra Superior de Selección -->
+        <div class="song-selector-bar">
+            <div style="flex-grow:1;">
+                <label style="font-size:0.8rem; color:#aaa;">Canción</label>
+                <select id="song-select" style="width:100%; padding:8px; border-radius:8px; background:#151520; color:white; border:none;"></select>
+            </div>
+            <div style="width:150px;">
+                <label style="font-size:0.8rem; color:#aaa;">Dificultad</label>
+                <select id="difficulty" style="width:100%; padding:8px; border-radius:8px; background:#151520; color:white; border:none;">
+                    <option value="easy">Fácil</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Difícil</option>
+                    <option value="expert">Experto</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- PANTALLA DE JUEGO GIGANTE -->
+        <div class="game-screen-container">
+            <canvas id="rhythm-canvas"></canvas>
+            <!-- Overlay de resultados o countdown va aquí dentro si es necesario -->
+        </div>
+
+        <!-- Dock de Controles Inferior -->
+        <div class="controls-dock">
+            <button id="wolfy-helper-btn" class="secondary btn-lg">🐺 Helper</button>
+            <button id="rg-start" class="success-btn btn-lg">▶️ INICIAR</button>
+            <button id="rg-stop" class="danger-btn btn-lg" disabled>⏹ DETENER</button>
+        </div>
+
+        <!-- Banner Extreme Mini -->
+        <div id="extreme-event-banner" class="extreme-banner-mini hidden">
+            🔥 [EVENTO SEMANAL] ¡Caos Dominical! - <span id="extreme-event-title">Hey, Hey!</span>
+        </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: CONSOLA -->
+    <aside class="card-panel config-console">
+        <h2>⚙️ Consola</h2>
+        
+        <label>Modo de Juego</label>
+        <select id="cfg-lanes">
+            <option value="4">Clásico (4 Carriles)</option>
+            <option value="6">Experto (6 Carriles)</option>
+            <option value="9">Chaos (9 Carriles)</option>
+            <option value="foody">🍕 Foody Chaos</option>
+        </select>
+        <p id="cfg-desc" style="font-size:0.8rem; color:#aaa;">Usa D-F-J-K para jugar.</p>
+
+        <hr style="border:0; border-top:1px solid #333; margin:10px 0;">
+        
+        <h3>📜 Pack Log</h3>
+        <div id="pack-log" style="flex-grow:1; font-size:0.75rem; color:#888; overflow-y:auto;"></div>
+        
+        <button id="btn-foody-chaos" class="chromo-btn" style="margin-top:10px;">🍕 Abrir Foody</button>
+    </aside>
+
+</main>
 
   <!-- MODAL FEED -->
   <div id="feed-modal" class="modal-overlay hidden">
